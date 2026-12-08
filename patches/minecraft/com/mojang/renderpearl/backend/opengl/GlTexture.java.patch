@@ -1,10 +1,11 @@
 --- a/com/mojang/renderpearl/backend/opengl/GlTexture.java
 +++ b/com/mojang/renderpearl/backend/opengl/GlTexture.java
-@@ -28,7 +_,11 @@
+@@ -30,8 +_,12 @@
          final int id,
          final FrameBufferCache frameBufferCache
      ) {
 -        super(usage, label, format, width, height, depthOrLayers, mipLevels);
+         this.device = device;
 +        this(usage, label, format, width, height, depthOrLayers, mipLevels, id, frameBufferCache, false);
 +    }
 +
