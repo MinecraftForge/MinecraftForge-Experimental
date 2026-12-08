@@ -1,7 +1,7 @@
 --- a/net/minecraft/network/RegistryFriendlyByteBuf.java
 +++ b/net/minecraft/network/RegistryFriendlyByteBuf.java
-@@ -16,6 +_,11 @@
-         return this.registryAccess;
+@@ -28,6 +_,11 @@
+         return this.ids;
      }
  
 +    @Override
