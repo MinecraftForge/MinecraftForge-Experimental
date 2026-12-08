@@ -1,7 +1,7 @@
 --- a/net/minecraft/resources/RegistryOps.java
 +++ b/net/minecraft/resources/RegistryOps.java
-@@ -71,6 +_,22 @@
-             .forGetter(var0 -> null);
+@@ -73,6 +_,22 @@
+         );
      }
  
 +    public static <E> com.mojang.serialization.MapCodec<HolderLookup.RegistryLookup<E>> retrieveRegistryLookup(final ResourceKey<? extends Registry<? extends E>> registryKey) {
@@ -22,4 +22,4 @@
 +
      public static <E, O> RecordCodecBuilder<O, Holder.Reference<E>> retrieveElement(final ResourceKey<E> key) {
          ResourceKey<? extends Registry<E>> registryKey = ResourceKey.createRegistryKey(key.registry());
-         return ExtraCodecs.retrieveContext(
+         return retrieveRegistryContext(
