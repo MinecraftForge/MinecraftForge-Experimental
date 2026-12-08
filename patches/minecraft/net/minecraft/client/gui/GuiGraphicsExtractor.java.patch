@@ -1,15 +1,15 @@
 --- a/net/minecraft/client/gui/GuiGraphicsExtractor.java
 +++ b/net/minecraft/client/gui/GuiGraphicsExtractor.java
-@@ -85,7 +_,7 @@
+@@ -84,7 +_,7 @@
  import org.jspecify.annotations.Nullable;
  
  @OnlyIn(Dist.CLIENT)
 -public class GuiGraphicsExtractor {
 +public class GuiGraphicsExtractor implements net.minecraftforge.client.extensions.IForgeGuiGraphicsExtractor {
      private static final int EXTRA_SPACE_AFTER_FIRST_TOOLTIP_LINE = 2;
+     private static final int MOUSE_OFF_SCREEN = -1;
      private final Minecraft minecraft;
-     private final Matrix3x2fStack pose;
-@@ -914,6 +_,7 @@
+@@ -938,6 +_,7 @@
                  CrashReport report = CrashReport.forThrowable(t, "Rendering item");
                  CrashReportCategory category = report.addCategory("Item being rendered");
                  category.setDetail("Item Type", () -> String.valueOf(itemStack.getItem()));
@@ -17,23 +17,23 @@
                  category.setDetail("Item Components", () -> String.valueOf(itemStack.getComponents()));
                  category.setDetail("Item Foil", () -> String.valueOf(itemStack.hasFoil()));
                  throw new ReportedException(report);
-@@ -940,6 +_,7 @@
+@@ -964,6 +_,7 @@
              this.itemCooldown(itemStack, x, y);
-             this.itemCount(font, itemStack, x, y, countText);
+             this.itemCount(font, itemStack, x, y, overrideItemCount);
              this.pose.popMatrix();
 +            net.minecraftforge.client.ItemDecoratorHandler.of(itemStack).render(this, font, itemStack, x, y);
          }
      }
  
-@@ -1109,16 +_,29 @@
-         this.setTooltipForNextFrame(this.minecraft.font, formattedCharSequences, DefaultTooltipPositioner.INSTANCE, x, y, false);
-     }
- 
+@@ -1153,16 +_,29 @@
+             xo,
+             yo,
+             positioner,
 +    private ItemStack tooltipStack = ItemStack.EMPTY;
-     public void setTooltipForNextFrame(final Font font, final ItemStack itemStack, final int xo, final int yo) {
+             itemStack.get(DataComponents.TOOLTIP_STYLE),
 +        this.tooltipStack = itemStack;
-         this.setTooltipForNextFrame(
-             font, Screen.getTooltipFromItem(this.minecraft, itemStack), itemStack.getTooltipImage(), xo, yo, itemStack.get(DataComponents.TOOLTIP_STYLE), true
+             false,
+             1
          );
 +        this.tooltipStack = ItemStack.EMPTY;
      }
@@ -55,20 +55,20 @@
      public void setTooltipForNextFrame(
          final Font font,
          final List<Component> texts,
-@@ -1139,11 +_,7 @@
-         final @Nullable Identifier style,
-         final boolean extraSpaceAfterFirstLine
-     ) {
+@@ -1175,11 +_,7 @@
+     }
+ 
+     private static List<ClientTooltipComponent> createTooltipComponents(final List<Component> texts, final Optional<TooltipComponent> optionalImage) {
 -        List<ClientTooltipComponent> components = texts.stream()
 -            .map(Component::getVisualOrderText)
 -            .map(ClientTooltipComponent::create)
 -            .collect(Util.toMutableList());
 -        optionalImage.ifPresent(image -> components.add(components.isEmpty() ? 0 : 1, ClientTooltipComponent.create(image)));
 +        List<ClientTooltipComponent> components = net.minecraftforge.client.ForgeHooksClient.gatherTooltipComponents(this.tooltipStack, texts, optionalImage, xo, guiWidth(), guiHeight(), font);
-         this.setTooltipForNextFrameInternal(font, components, xo, yo, DefaultTooltipPositioner.INSTANCE, style, false, extraSpaceAfterFirstLine);
+         return components;
      }
  
-@@ -1171,7 +_,22 @@
+@@ -1225,7 +_,22 @@
      }
  
      public void setComponentTooltipForNextFrame(final Font font, final List<Component> lines, final int xo, final int yo) {
@@ -92,11 +92,11 @@
      }
  
      public void setComponentTooltipForNextFrame(final Font font, final List<Component> lines, final int xo, final int yo, final @Nullable Identifier style) {
-@@ -1235,9 +_,14 @@
+@@ -1289,9 +_,14 @@
      ) {
          if (!lines.isEmpty()) {
              if (this.deferredTooltip == null || replaceExisting) {
--                this.deferredTooltip = () -> this.tooltip(font, lines, xo, yo, positioner, style, extraSpaceAfterFirstLine);
+-                this.deferredTooltip = () -> this.tooltip(font, lines, xo, yo, positioner, style, linesBeforeExtraSpace);
 +                final var stackContext = this.tooltipStack;
 +                this.deferredTooltip = () -> this.tooltip(font, lines, xo, yo, positioner, style, extraSpaceAfterFirstLine, stackContext);
              }
@@ -108,18 +108,20 @@
      }
  
      public void tooltip(
-@@ -1247,13 +_,16 @@
+@@ -1301,15 +_,18 @@
          final int yo,
          final ClientTooltipPositioner positioner,
          final @Nullable Identifier style,
--        boolean extraSpaceAfterFirstLine
+-        final int linesBeforeExtraSpace
 +        boolean extraSpaceAfterFirstLine,
 +        ItemStack itemstack
      ) {
+         boolean hasExtraSpace = linesBeforeExtraSpace > 0 && linesBeforeExtraSpace < lines.size();
+         int lastLineBeforeExtraSpace = linesBeforeExtraSpace - 1;
 +        var preEvent = net.minecraftforge.client.ForgeHooksClient.onRenderTooltipPre(itemstack, this, xo, yo, guiWidth(), guiHeight(), lines, font, positioner, style);
 +        if (preEvent == null) return;
          int textWidth = 0;
-         int tempHeight = extraSpaceAfterFirstLine && lines.size() != 1 ? 0 : -2;
+         int tempHeight = hasExtraSpace ? 0 : -2;
  
          for (ClientTooltipComponent line : lines) {
 -            int lineWidth = line.getWidth(font);
@@ -127,7 +129,7 @@
              if (lineWidth > textWidth) {
                  textWidth = lineWidth;
              }
-@@ -1263,25 +_,25 @@
+@@ -1319,25 +_,25 @@
  
          int w = textWidth;
          int h = tempHeight;
@@ -143,7 +145,7 @@
          for (int i = 0; i < lines.size(); i++) {
              ClientTooltipComponent line = lines.get(i);
 -            line.extractText(this, font, x, localY);
--            localY += line.getHeight(font) + (extraSpaceAfterFirstLine && i == 0 ? 2 : 0);
+-            localY += line.getHeight(font) + (hasExtraSpace && i == lastLineBeforeExtraSpace ? 2 : 0);
 +            line.extractText(this, preEvent.getFont(), x, localY);
 +            localY += line.getHeight(preEvent.getFont()) + (extraSpaceAfterFirstLine && i == 0 ? 2 : 0);
          }
@@ -153,13 +155,13 @@
          for (int i = 0; i < lines.size(); i++) {
              ClientTooltipComponent line = lines.get(i);
 -            line.extractImage(font, x, localY, w, h, this);
--            localY += line.getHeight(font) + (extraSpaceAfterFirstLine && i == 0 ? 2 : 0);
+-            localY += line.getHeight(font) + (hasExtraSpace && i == lastLineBeforeExtraSpace ? 2 : 0);
 +            line.extractImage(preEvent.getFont(), x, localY, w, h, this);
 +            localY += line.getHeight(preEvent.getFont()) + (extraSpaceAfterFirstLine && i == 0 ? 2 : 0);
          }
  
          this.pose.popMatrix();
-@@ -1355,6 +_,14 @@
+@@ -1411,6 +_,14 @@
  
      private ActiveTextCollector.Parameters createDefaultTextParameters(final float opacity) {
          return new ActiveTextCollector.Parameters(new Matrix3x2f(this.pose), opacity, this.scissorStack.peek());
