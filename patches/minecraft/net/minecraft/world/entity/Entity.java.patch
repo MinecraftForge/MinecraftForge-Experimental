@@ -253,15 +253,100 @@
          return new ClientboundAddEntityPacket(this, serverEntity);
      }
  
-@@ -3994,6 +_,11 @@
-                     serverLevel.getWaypointManager().updatePlayer(player);
+@@ -3995,6 +_,11 @@
                  }
              }
-+        }
+         }
 +
 +        // Forge - ensure target chunk is loaded.
 +        if (this.isAddedToLevel() && !this.level.isClientSide() && !this.isRemoved()) {
 +            this.level.getChunk((int)Math.floor(x) >> 4, (int)Math.floor(z) >> 4);
-         }
++        }
      }
  
+     public void checkDespawn() {
+@@ -4287,6 +_,84 @@
+     @FunctionalInterface
+     public interface MoveFunction {
+         void accept(Entity target, double x, double y, double z);
++    }
++
++
++    private boolean canUpdate = true;
++    @Override
++    public void canUpdate(boolean value) {
++       this.canUpdate = value;
++    }
++
++    @Override
++    public boolean canUpdate() {
++       return this.canUpdate;
++    }
++
++    private java.util.Collection<ItemEntity> captureDrops = null;
++    @Override
++    public java.util.Collection<ItemEntity> captureDrops() {
++       return captureDrops;
++    }
++
++    @Override
++    public java.util.Collection<ItemEntity> captureDrops(java.util.Collection<ItemEntity> value) {
++       java.util.Collection<ItemEntity> ret = captureDrops;
++       this.captureDrops = value;
++       return ret;
++    }
++
++    private net.minecraft.nbt.CompoundTag persistentData;
++    @Override
++    public net.minecraft.nbt.CompoundTag getPersistentData() {
++       if (persistentData == null)
++          persistentData = new net.minecraft.nbt.CompoundTag();
++       return persistentData;
++    }
++
++    @Override
++    public boolean canTrample(ServerLevel level, BlockState state, BlockPos pos, double fallDistance) {
++       return level.getRandom().nextFloat() < fallDistance - 0.5F
++           && this instanceof LivingEntity
++           && (this instanceof Player player ? !level.getServer().isUnderSpawnProtection(level, pos, player) : net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(level, this))
++           && this.getBbWidth() * this.getBbWidth() * this.getBbHeight() > 0.512F;
++    }
++
++    /**
++     * Internal use for keeping track of entities that are tracked by a world, to
++     * allow guarantees that entity position changes will force a chunk load, avoiding
++     * potential issues with entity desyncing and bad chunk data.
++     */
++    private boolean isAddedToWorld;
++
++    @Override
++    public final boolean isAddedToLevel() { return this.isAddedToWorld; }
++
++    @Override
++    public void onAddedToLevel() { this.isAddedToWorld = true; }
++
++    @Override
++    public void onRemovedFromLevel() { this.isAddedToWorld = false; }
++
++    @Override
++    public void revive() {
++        this.unsetRemoved();
++        this.reviveCaps();
++    }
++
++    @Override
++    public boolean isInFluidType() {
++        return this.fluidInteraction.isInFluid();
++    }
++
++    @Override
++    public final net.minecraftforge.fluids.FluidType getEyeInFluidType() {
++        return this.fluidInteraction.getEyeFluid();
++    }
++
++    @Override
++    public final boolean isInFluidType(java.util.function.BiPredicate<net.minecraftforge.fluids.FluidType, Double> predicate, boolean forAllTypes) {
++        return this.fluidInteraction.isInFluid(predicate, forAllTypes);
+     }
+ 
+     protected record Movement(Vec3 from, Vec3 to, Optional<Vec3> axisDependentOriginalMovement) {
