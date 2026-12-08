@@ -1,5 +1,13 @@
 --- a/net/minecraft/world/level/block/Block.java
 +++ b/net/minecraft/world/level/block/Block.java
+@@ -60,6 +_,7 @@
+ import net.minecraft.world.level.LevelReader;
+ import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.block.entity.BlockEntity;
++import net.minecraft.world.level.block.sounds.BlockSoundSet;
+ import net.minecraft.world.level.block.state.BlockBehaviour;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.level.block.state.StateDefinition;
 @@ -78,14 +_,15 @@
  import org.jspecify.annotations.Nullable;
  import org.slf4j.Logger;
@@ -189,8 +197,8 @@
 +    }
 +
 +    @SuppressWarnings("deprecation")
-+    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-+        return getSoundType(state);
++    public BlockSoundSet getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
++        return state.getSounds(level);
      }
  
      @Retention(RetentionPolicy.CLASS)
