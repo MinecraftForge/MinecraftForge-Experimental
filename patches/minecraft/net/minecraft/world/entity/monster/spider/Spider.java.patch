@@ -1,14 +1,14 @@
 --- a/net/minecraft/world/entity/monster/spider/Spider.java
 +++ b/net/minecraft/world/entity/monster/spider/Spider.java
-@@ -124,7 +_,10 @@
+@@ -171,7 +_,10 @@
  
      @Override
-     public boolean canBeAffected(final MobEffectInstance newEffect) {
--        return newEffect.is(MobEffects.POISON) ? false : super.canBeAffected(newEffect);
+     public Vec3 getVehicleAttachmentPoint(final Entity vehicle) {
+-        return vehicle.getBbWidth() <= this.getBbWidth() ? new Vec3(0.0, 0.3125 * this.getScale(), 0.0) : super.getVehicleAttachmentPoint(vehicle);
 +        if (newEffect.getEffect() == MobEffects.POISON) {
 +            return net.minecraftforge.event.ForgeEventFactory.onLivingEffectCanApply(this, newEffect).getResult().isAllowed();
 +        }
 +        return super.canBeAffected(newEffect);
      }
  
-     public boolean isClimbing() {
+     private static class SpiderAttackGoal extends MeleeAttackGoal {

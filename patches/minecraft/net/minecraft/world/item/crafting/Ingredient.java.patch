@@ -33,7 +33,7 @@
          values.unwrap().ifRight(directValues -> {
              if (directValues.isEmpty()) {
                  throw new UnsupportedOperationException("Ingredients can't be empty");
-@@ -111,6 +_,36 @@
+@@ -120,6 +_,36 @@
          } else {
              return inputDisplay;
          }
