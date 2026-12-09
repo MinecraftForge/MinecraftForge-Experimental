@@ -8,7 +8,7 @@
      private static final Function<Optional<KnownPack>, RegistrationInfo> REGISTRATION_INFO_CACHE = Util.memoize(knownPack -> {
          Lifecycle lifecycle = knownPack.map(KnownPack::isVanilla).map(var0x -> Lifecycle.stable()).orElse(Lifecycle.experimental());
          return new RegistrationInfo(knownPack, lifecycle);
-@@ -41,6 +_,7 @@
+@@ -41,18 +_,33 @@
      @Override
      public CompletableFuture<?> load(final HolderGetter.Provider context, final Executor executor) {
          FileToIdConverter lister = FileToIdConverter.registry(this.registryKey());
@@ -16,7 +16,13 @@
          return CompletableFuture.<Map<Identifier, Resource>>supplyAsync(() -> lister.listMatchingResources(this.resourceManager), executor)
              .thenCompose(
                  registryResources -> {
-@@ -50,9 +_,19 @@
+                     RegistryOps<JsonElement> ops = context.createSerializationContext(JsonOps.INSTANCE);
++                    // Forge: attach the condition context so tag-based conditions (e.g. forge:tag_empty) can see staged tags
++                    var conditionContext = net.minecraftforge.common.crafting.conditions.ConditionContextHolder.get();
++                    if (conditionContext != null)
++                        ops.withContext(net.minecraftforge.common.crafting.conditions.ICondition.IContext.KEY, conditionContext);
+                     return ParallelMapTransform.schedule(
+                         (Map<Identifier, Resource>)registryResources,
                          (resourceId, thunk) -> {
                              ResourceKey<T> elementKey = ResourceKey.create(this.registryKey(), lister.fileToId(resourceId));
                              RegistrationInfo registrationInfo = REGISTRATION_INFO_CACHE.apply(thunk.knownPackInfo());
