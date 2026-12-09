@@ -22,7 +22,8 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -52,12 +53,12 @@ class EntityCommand
         {
             return Commands.literal("list")
                 .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
-                .then(Commands.argument("filter", StringArgumentType.string())
-                    .suggests((_, builder) -> SuggestionContext.suggest(ForgeRegistries.ENTITY_TYPES.getKeys().stream().map(Identifier::toString).map(StringArgumentType::escapeIfRequired), builder))
+                .then(Commands.argument("filter", StringArgument.string())
+                    .suggests(SuggestLiteralString.suggestLiteral(ForgeRegistries.ENTITY_TYPES.getKeys().stream().map(Identifier::toString).map(StringArgumentType::escapeIfRequired).toArray(String[]::new)))
                     .then(Commands.argument("dim", DimensionArgument.dimension())
-                        .executes(ctx -> execute(ctx.getSource(), StringArgumentType.getString(ctx, "filter"), DimensionArgument.getDimension(ctx, "dim").dimension()))
+                        .executes(ctx -> execute(ctx.getSource(), StringArgument.getString(ctx, "filter"), DimensionArgument.getDimension(ctx, "dim").dimension()))
                     )
-                    .executes(ctx -> execute(ctx.getSource(), StringArgumentType.getString(ctx, "filter"), ctx.getSource().getLevel().dimension()))
+                    .executes(ctx -> execute(ctx.getSource(), StringArgument.getString(ctx, "filter"), ctx.getSource().getLevel().dimension()))
                 )
                 .executes(ctx -> execute(ctx.getSource(), "*", ctx.getSource().getLevel().dimension()));
         }
