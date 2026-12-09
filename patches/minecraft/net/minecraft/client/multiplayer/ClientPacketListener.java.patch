@@ -1,5 +1,21 @@
 --- a/net/minecraft/client/multiplayer/ClientPacketListener.java
 +++ b/net/minecraft/client/multiplayer/ClientPacketListener.java
+@@ -66,6 +_,7 @@
+ import net.minecraft.client.resources.sounds.MinecartSoundInstance;
+ import net.minecraft.client.resources.sounds.SnifferSoundInstance;
+ import net.minecraft.client.waypoints.ClientWaypointManager;
++import net.minecraft.commands.CommandBuildContext;
+ import net.minecraft.commands.SuggestionBox;
+ import net.minecraft.commands.arguments.ArgumentSignatures;
+ import net.minecraft.commands.suggestions.SuggestionContext;
+@@ -117,6 +_,7 @@
+ import net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket;
+ import net.minecraft.network.protocol.game.ClientboundClearTitlesPacket;
+ import net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket;
++import net.minecraft.network.protocol.game.ClientboundCommandsPacket;
+ import net.minecraft.network.protocol.game.ClientboundContainerClosePacket;
+ import net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket;
+ import net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket;
 @@ -477,6 +_,7 @@
          this.debugSubscriber.clear();
          this.minecraft.levelExtractor.debugRenderer.refreshRendererList();
@@ -26,17 +42,22 @@
              } catch (Throwable t$) {
                  try {
                      reporter.close();
-@@ -1648,7 +_,9 @@
-     @Override
-     public void handleStopSoundEvent(final ClientboundStopSoundPacket packet) {
-         PacketUtils.ensureRunningOnSameThread(packet, this, this.minecraft.packetProcessor());
--        this.minecraft.getSoundManager().stop(packet.getName(), packet.getSource());
-+        var context = CommandBuildContext.simple(this.registryAccess, this.enabledFeatures);
-+        this.commands = new CommandDispatcher<>(packet.getRoot(context, COMMAND_NODE_BUILDER));
-+        this.commands = net.minecraftforge.client.ClientCommandHandler.mergeServerCommands(this.commands, context);
+@@ -1646,6 +_,15 @@
      }
  
      @Override
++    public void handleCommands(final ClientboundCommandsPacket packet) {
++        super.handleCommands(packet);
++        // FORGE: merge client commands into the suggestions box
++        CommandBuildContext context = () -> this.enabledFeatures;
++        var merged = net.minecraftforge.client.ClientCommandHandler.mergeServerCommands(this.commandSuggestions.dispatcher, context);
++        this.commandSuggestions = new net.minecraft.commands.SuggestionBox(merged);
++    }
++
++    @Override
+     public void handleStopSoundEvent(final ClientboundStopSoundPacket packet) {
+         PacketUtils.ensureRunningOnSameThread(packet, this, this.minecraft.packetProcessor());
+         this.minecraft.getSoundManager().stop(packet.getName(), packet.getSource());
 @@ -1743,6 +_,7 @@
          if (this.minecraft.gui.screen() instanceof RecipeUpdateListener updateListener) {
              updateListener.recipesUpdated();
