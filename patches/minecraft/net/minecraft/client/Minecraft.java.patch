@@ -25,14 +25,6 @@
          this.resourcePackRepository.reload();
          this.options.loadSelectedResourcePacks(this.resourcePackRepository);
          this.languageManager = new LanguageManager(this, this.options.languageCode, var1 -> {
-@@ -645,6 +_,7 @@
-         ParticleResources particleResources = new ParticleResources();
-         this.resourceManager.registerReloadListener(particleResources);
-         this.particleEngine = new ParticleEngine(this.level, particleResources);
-+        net.minecraftforge.client.ForgeHooksClient.onRegisterParticleProviders(particleResources);
-         particleResources.onReload(this.particleEngine::clearParticles);
-         this.gameRenderer = new GameRenderer(this, new FirstPersonHandsAndItemsRenderer(this), this.modelManager, this.itemModelResolver);
-         this.resourceManager.registerReloadListener(this.gameRenderer);
 @@ -663,6 +_,7 @@
              this.window.getHeight()
          );
