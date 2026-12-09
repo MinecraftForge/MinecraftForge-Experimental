@@ -6,7 +6,7 @@
  
 +    @Override
 +    public RegistryFriendlyByteBuf wrap(ByteBuf data) {
-+        return new RegistryFriendlyByteBuf(data, this.registryAccess);
++        return new RegistryFriendlyByteBuf(data, this.registries, this.ids);
 +    }
 +
      public static Function<ByteBuf, RegistryFriendlyByteBuf> decorator(final RegistryAccess registryAccess) {
