@@ -49,7 +49,7 @@
 +
          if (this.realmsNotificationsEnabled() && widgetFade >= 1.0F) {
              this.realmsNotificationsScreen.extractRenderState(graphics);
-+            if (widgetFade >= 1.0f) this.modUpdateNotification.extractRenderState(graphics, mouseX, mouseY, a);
++            if (widgetFade >= 1.0f) this.modUpdateNotification.extractRenderState(graphics);
          }
      }
  

@@ -1,0 +1,20 @@
+--- a/net/minecraft/client/gui/components/spectator/SpectatorGui.java
++++ b/net/minecraft/client/gui/components/spectator/SpectatorGui.java
+@@ -51,7 +_,7 @@
+         this.extractAction(graphics);
+     }
+ 
+-    private void extractHotbar(final GuiGraphicsExtractor graphics) {
++    public void extractHotbar(final GuiGraphicsExtractor graphics) {
+         if (this.menu != null) {
+             float alpha = this.getHotbarAlpha();
+             if (alpha <= 0.0F) {
+@@ -91,7 +_,7 @@
+         }
+     }
+ 
+-    private void extractAction(final GuiGraphicsExtractor graphics) {
++    public void extractAction(final GuiGraphicsExtractor graphics) {
+         float alpha = this.getHotbarAlpha();
+         if (alpha > 0.0F && this.menu != null) {
+             SpectatorMenuItem item = this.menu.getSelectedItem();

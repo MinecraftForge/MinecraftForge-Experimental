@@ -1,0 +1,11 @@
+--- a/net/minecraft/client/gui/screens/inventory/tooltip/ClientBundleTooltip.java
++++ b/net/minecraft/client/gui/screens/inventory/tooltip/ClientBundleTooltip.java
+@@ -187,7 +_,7 @@
+                 y - 15,
+                 DefaultTooltipPositioner.INSTANCE,
+                 itemStack.get(DataComponents.TOOLTIP_STYLE),
+-                0
++                false
+             );
+         }
+     }
