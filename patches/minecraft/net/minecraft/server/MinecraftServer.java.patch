@@ -1,13 +1,5 @@
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -2,6 +_,7 @@
- 
- import com.google.common.base.Splitter;
- import com.google.common.collect.ImmutableList;
-+import com.google.common.collect.Maps;
- import com.mojang.authlib.GameProfile;
- import com.mojang.datafixers.DataFixer;
- import com.mojang.jtracy.DiscontinuousFrame;
 @@ -293,7 +_,7 @@
  
      public static <S extends MinecraftServer> S spin(final Function<Thread, S> factory) {
@@ -203,7 +195,7 @@
 +       return cachedServerStatus;
 +    }
 +
-+    private Map<ResourceKey<Level>, long[]> perWorldTickTimes = Maps.newIdentityHashMap();
++    private Map<ResourceKey<Level>, long[]> perWorldTickTimes = com.google.common.collect.Maps.newIdentityHashMap();
 +    @Nullable
 +    public long[] getTickTime(ResourceKey<Level> dim) {
 +        return perWorldTickTimes.get(dim);
