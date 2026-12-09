@@ -34,6 +34,7 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.storage.LevelStorageSource;
+import net.minecraft.world.level.validation.ContentValidationException;
 import net.minecraft.world.level.validation.DirectoryValidator;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
@@ -118,7 +119,7 @@ public class ExistingFileHelper {
                 var info = new PackLocationInfo(existing.getFileName().toString(), Component.literal("data_gen"), PackSource.DEFAULT, Optional.empty());
                 var supplier = folder.detectPackResources(existing, false);
                 add(client, server, info, supplier);
-            } catch (IOException e) {
+            } catch (IOException | ContentValidationException e) {
                 throw new RuntimeException("Failed to read pack at: " + existing, e);
             }
         }
