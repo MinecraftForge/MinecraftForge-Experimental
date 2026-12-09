@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/item/BucketItem.java
 +++ b/net/minecraft/world/item/BucketItem.java
-@@ -33,17 +_,31 @@
+@@ -33,17 +_,33 @@
  import org.jspecify.annotations.Nullable;
  
  public class BucketItem extends Item implements DispensibleContainerItem {
@@ -12,7 +12,9 @@
      public BucketItem(final Fluid content, final Item.Properties properties) {
          super(properties);
          this.content = content;
-+        this.fluidSupplier = net.minecraftforge.registries.ForgeRegistries.FLUIDS.getDelegateOrThrow(content);
++        // Forge: resolve the delegate lazily so this ctor is safe during bootstrap,
++        // before vanillaSnapshot() has bound delegates for vanilla fluids (e.g. EmptyFluid).
++        this.fluidSupplier = () -> net.minecraftforge.registries.ForgeRegistries.FLUIDS.getDelegateOrThrow(content).value();
 +    }
 +
 +    /**
