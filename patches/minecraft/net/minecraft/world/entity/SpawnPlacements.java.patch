@@ -1,5 +1,12 @@
 --- a/net/minecraft/world/entity/SpawnPlacements.java
 +++ b/net/minecraft/world/entity/SpawnPlacements.java
+@@ -1,5 +_,6 @@
+ package net.minecraft.world.entity;
+ 
++import com.google.common.collect.Maps;
+ import java.util.HashMap;
+ import java.util.Map;
+ import net.minecraft.core.BlockPos;
 @@ -49,6 +_,7 @@
  public class SpawnPlacements {
      private static final Map<EntityType<?>, SpawnPlacements.Data> DATA_BY_TYPE = new HashMap<>();

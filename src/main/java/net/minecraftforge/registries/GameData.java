@@ -450,7 +450,6 @@ public class GameData {
 
                 block.getLootTable();
             }
-            DebugLevelSource.initValidStates();
         }
     }
 

@@ -1,5 +1,21 @@
 --- a/net/minecraft/core/Registry.java
 +++ b/net/minecraft/core/Registry.java
+@@ -6,6 +_,7 @@
+ import com.mojang.serialization.Keyable;
+ import com.mojang.serialization.Lifecycle;
+ import java.util.Iterator;
++import java.util.List;
+ import java.util.Optional;
+ import java.util.Set;
+ import java.util.Map.Entry;
+@@ -14,6 +_,7 @@
+ import net.minecraft.core.component.DataComponentLookup;
+ import net.minecraft.resources.Identifier;
+ import net.minecraft.resources.ResourceKey;
++import net.minecraft.tags.TagKey;
+ import net.minecraft.tags.TagLoader;
+ import net.minecraft.util.ExtraCodecs;
+ import net.minecraft.util.RandomSource;
 @@ -184,5 +_,7 @@
          void apply();
  
