@@ -348,7 +348,7 @@ public class PlantTypePlacementTest extends BaseTestMod {
     // 4 on Z to allow 2 spaces in the dark area to test good and bad (WALL GOOD BAD WALL)
     @GameTest(structure = "forge:empty16x4x16")
     public void mushroom(GameTestHelper helper) {
-        // MushroomBlock = (SOLID && Light < 13) || Tag.MUSHROOM_GROW_BLOCK
+        // 26.4: MushroomBlock.canSurvive = canSupportCenter (sturdy top face); the light requirement now only gates spreading (canSpreadTo)
         var plants = plants(MushroomBlock.class);
 
         helper.makeFloor(STONE, 0);
@@ -370,11 +370,11 @@ public class PlantTypePlacementTest extends BaseTestMod {
                 canSurvive(helper, dark, plant);
                 var bad = dark.south();
 
-                // Should fail on GLASS because not solid
+                // 26.4: canSurvive is now canSupportCenter (sturdy top face), so glass — a full cube — now supports the mushroom
                 helper.setBlock(bad, GLASS);
                 helper.setAndAssertBlock(bad.above(), plant);
                 var state = helper.getBlockState(bad.above());
-                helper.assertFalse(state.canSurvive(helper.getLevel(), helper.absolutePos(bad.above())), () -> name(state) + " can survive on " + name(helper.getBlockState(bad)));
+                helper.assertTrue(state.canSurvive(helper.getLevel(), helper.absolutePos(bad.above())), () -> name(state) + " can not survive on " + name(helper.getBlockState(bad)));
 
                 dark = dark.east(2);
             }
