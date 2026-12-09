@@ -5,7 +5,7 @@
  
      public @Nullable Component getNarrationName() {
 -        return null;
-+        return background;
++        return background == null ? null : Component.literal(background.toString());
      }
  
      public ItemStack remove(final int amount) {

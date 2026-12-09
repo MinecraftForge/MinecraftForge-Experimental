@@ -1,5 +1,13 @@
 --- a/net/minecraft/world/level/storage/loot/LootTable.java
 +++ b/net/minecraft/world/level/storage/loot/LootTable.java
+@@ -1,6 +_,7 @@
+ package net.minecraft.world.level.storage.loot;
+ 
+ import com.google.common.collect.ImmutableList;
++import com.google.common.collect.Lists;
+ import com.mojang.logging.LogUtils;
+ import com.mojang.serialization.Codec;
+ import com.mojang.serialization.codecs.RecordCodecBuilder;
 @@ -39,7 +_,7 @@
              i -> i.group(
                      LootContextParamSets.CODEC.lenientOptionalFieldOf("type", DEFAULT_PARAM_SET).forGetter(t -> t.paramSet),

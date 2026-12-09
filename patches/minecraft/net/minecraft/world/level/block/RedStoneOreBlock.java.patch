@@ -1,22 +1,8 @@
 --- a/net/minecraft/world/level/block/RedStoneOreBlock.java
 +++ b/net/minecraft/world/level/block/RedStoneOreBlock.java
-@@ -78,7 +_,7 @@
- 
-     @Override
-     protected void randomTick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
--        if (state.getValue(LIT)) {
-+        if (false && dropExperience) { // Forge: moved to getExpDrop
-             level.setBlockAndUpdate(pos, state.setValue(LIT, false));
-         }
-     }
-@@ -110,4 +_,10 @@
+@@ -110,4 +_,5 @@
      protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
          builder.add(LIT);
      }
-+
-+    @Override
-+    public int getExpDrop(BlockState state, net.minecraft.world.level.LevelReader world, RandomSource randomSource, BlockPos pos, int fortune, int silktouch) {
-+       return silktouch == 0 ? 1 + randomSource.nextInt(5) : 0;
-+    }
 +
  }

@@ -30,7 +30,7 @@
      }
  
      protected void loadAdditional(final ValueInput input) {
-+        if (getCapabilities() != null) input.read("ForgeCaps", CompoundTag.CODEC).ifPresent(caps -> deserializeCaps(input.lookup(), caps));
++        if (getCapabilities() != null) input.read("ForgeCaps", CompoundTag.CODEC).ifPresent(caps -> deserializeCaps((net.minecraft.core.HolderLookup.Provider) input.lookup(), caps));
      }
  
      public final void loadWithComponents(final ValueInput input) {
