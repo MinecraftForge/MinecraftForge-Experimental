@@ -30,7 +30,7 @@
              }
  
 -            GlTexture texture = new GlTexture(this, usage, label, format, width, height, depthOrLayers, mipLevels, id, this.frameBufferCache);
-+            GlTexture texture = new GlTexture(usage, label, format, width, height, depthOrLayers, mipLevels, id, this.frameBufferCache, stencil);
++            GlTexture texture = new GlTexture(this, usage, label, format, width, height, depthOrLayers, mipLevels, id, this.frameBufferCache, stencil);
              this.debugLabels.applyLabel(texture);
              return texture;
          } else {
