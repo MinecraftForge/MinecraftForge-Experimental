@@ -5,7 +5,7 @@
      @Override
      public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
 -        if (!this.isAlive() || this.isTrading() || this.isSleeping()) {
-+        if (itemStack.is(Items.VILLAGER_SPAWN_EGG) || !this.isAlive() || this.isTrading() || this.isSleeping() || player.isSecondaryUseActive()) {
++        if (!this.isAlive() || this.isTrading() || this.isSleeping() || player.isSecondaryUseActive()) {
              return super.mobInteract(player, hand);
          }
  

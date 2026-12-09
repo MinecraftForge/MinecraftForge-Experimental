@@ -15,11 +15,11 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -73,8 +73,8 @@ class TagsCommand {
          * /forge tags <registry> query <element> [page]
          */
         return Commands.literal("tags")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.argument("registry", ResourceKeyArgument.key(ROOT_REGISTRY_KEY))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("registry", IdentifierArgument.id())
                         .suggests(TagsCommand::suggestRegistries)
                         .then(Commands.literal("list")
                                 .executes(ctx -> listTags(ctx, 1))
@@ -192,7 +192,7 @@ class TagsCommand {
     ) {
         final String allElementNames = names.get().sorted().collect(Collectors.joining("\n"));
         final long totalPages = (count - 1) / PAGE_SIZE + 1;
-        final long actualPage = (long) Mth.clamp(currentPage, 1, totalPages);
+        final long actualPage = (long) Math.clamp(currentPage, 1, totalPages);
 
         MutableComponent containsComponent = Component.translatable(containsText, count);
         if (count > 0) { // Highlight the count text, make it clickable, and append page counters
@@ -239,7 +239,7 @@ class TagsCommand {
             if (reg == null)
                 return builder.buildFuture();
 
-            SharedSuggestionProvider.suggestResource(namesFunction.apply(reg), builder);
+            SuggestionContext.suggestResource(namesFunction.apply(reg), builder);
             return builder.buildFuture();
         };
     }
@@ -250,8 +250,8 @@ class TagsCommand {
         final ResourceKey<Registry<T>> registryKey
     ) {
         // Don't inline to avoid an unchecked cast warning due to raw types
-        final ResourceKey<?> key = ctx.getArgument(name, ResourceKey.class);
-        return key.cast(registryKey);
+        final Identifier location = IdentifierArgument.getId(ctx, name);
+        return Optional.of(ResourceKey.create(registryKey, location));
     }
 
     @SuppressWarnings("unchecked")

@@ -37,6 +37,15 @@
          }
      }
  
+@@ -483,7 +_,7 @@
+         }
+     }
+ 
+-    private void extractEffects(final GuiGraphicsExtractor graphics) {
++    public void extractEffects(final GuiGraphicsExtractor graphics) {
+         Collection<MobEffectInstance> activeEffects = this.minecraft.player.getActiveEffects();
+         if (!activeEffects.isEmpty() && (this.minecraft.gui.screen() == null || !this.minecraft.gui.screen().showsActiveEffects())) {
+             int beneficialCount = 0;
 @@ -491,6 +_,8 @@
  
              for (MobEffectInstance instance : Ordering.natural().reverse().sortedCopy(activeEffects)) {

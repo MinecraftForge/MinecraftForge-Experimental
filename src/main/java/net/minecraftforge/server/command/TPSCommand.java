@@ -8,6 +8,7 @@ package net.minecraftforge.server.command;
 import java.text.DecimalFormat;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.DimensionArgument;
@@ -25,7 +26,7 @@ class TPSCommand
     static ArgumentBuilder<CommandSourceStack, ?> register()
     {
         return Commands.literal("tps")
-            .requires(Commands.hasPermission(Commands.LEVEL_ALL))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL))
             .then(Commands.argument("dim", DimensionArgument.dimension())
                 .executes(ctx -> sendTime(ctx.getSource(), DimensionArgument.getDimension(ctx, "dim")))
             )

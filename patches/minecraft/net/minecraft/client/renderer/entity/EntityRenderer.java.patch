@@ -24,7 +24,7 @@
          if (this.entityRenderDispatcher.camera != null) {
              state.distanceToCameraSq = this.entityRenderDispatcher.distanceToSqr(entity);
 -            if (this.shouldShowName(entity, state.distanceToCameraSq)) {
-+            boolean shouldShowName = net.minecraftforge.client.ForgeHooksClient.isNameplateInRenderDistance(entity, state.distanceToCameraSq, nameTagDistance) && this.shouldShowName(entity, state.distanceToCameraSq);
++            if (net.minecraftforge.client.ForgeHooksClient.isNameplateInRenderDistance(entity, state.distanceToCameraSq, nameTagDistance) && this.shouldShowName(entity, state.distanceToCameraSq)) {
                  if (state.distanceToCameraSq < Mth.square(nameTagDistance)) {
                      state.nameTag = this.getNameTag(entity);
                      this.setNameTagAttachment(entity, state, partialTicks);

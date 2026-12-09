@@ -122,7 +122,7 @@
      }
  
      public boolean hasDynamicShape() {
-@@ -627,6 +_,79 @@
+@@ -627,6 +_,74 @@
          public int hashCode() {
              return System.identityHashCode(this.first) * 31 + System.identityHashCode(this.second);
          }
@@ -194,11 +194,6 @@
 +             return isBeach && hasWater;
 +        }
 +        return false;
-+    }
-+
-+    @SuppressWarnings("deprecation")
-+    public BlockSoundSet getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-+        return state.getSounds(level);
      }
  
      @Retention(RetentionPolicy.CLASS)

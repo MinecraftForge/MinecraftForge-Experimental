@@ -45,14 +45,6 @@
                          if (!fluidState.isSource()) {
                              return AbstractBoat.Status.UNDER_FLOWING_WATER;
                          }
-@@ -756,6 +_,7 @@
-         if (!this.isPassenger()) {
-             if (onGround) {
-                 this.resetFallDistance();
-+            } else if (!this.canBoatInFluid(this.level().getFluidState(this.blockPosition().below())) && ya < 0.0) {
-             }
-         }
-     }
 @@ -778,7 +_,7 @@
  
      @Override

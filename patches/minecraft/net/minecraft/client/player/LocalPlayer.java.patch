@@ -32,15 +32,6 @@
          }
  
          if (this.isEyeInFluid(FluidTags.WATER)) {
-@@ -966,7 +_,7 @@
-     private boolean shouldStopSwimSprinting() {
-         return !this.isSprintingPossible(true)
-             || !this.isInSwimmableLiquid()
--            || !this.input.hasForwardImpulse() && !this.onGround() && !this.input.keyPresses.shift();
-+        return !this.isSprintingPossible(true) || !this.isInWaterOrSwimmable() || !this.input.hasForwardImpulse() && !this.onGround() && !this.input.keyPresses.shift();
-     }
- 
-     public Portal.Transition getActivePortalLocalTransition() {
 @@ -1026,6 +_,8 @@
      @Override
      public void rideTick() {

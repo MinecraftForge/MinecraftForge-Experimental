@@ -11,7 +11,7 @@
      @Override
      protected void jumpInLiquid(final List<Holder<Fluid>> fluidTypes) {
 -        if (fluidTypes.size() == 1 && fluidTypes.getFirst().is(FluidIds.LAVA)) {
-+        this.jumpInLiquidInternal(() -> type == FluidTags.LAVA, () -> super.jumpInLiquid(type));
++        this.jumpInLiquidInternal(() -> fluidTypes.size() == 1 && fluidTypes.getFirst().is(FluidIds.LAVA), () -> super.jumpInLiquid(fluidTypes));
 +    }
 +
 +    private void jumpInLiquidInternal(java.util.function.BooleanSupplier isLava, Runnable onSuper) {

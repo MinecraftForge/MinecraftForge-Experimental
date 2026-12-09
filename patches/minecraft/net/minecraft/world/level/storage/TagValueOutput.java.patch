@@ -4,13 +4,13 @@
      private final ProblemReporter problemReporter;
      private final DynamicOps<Tag> ops;
      private final CompoundTag output;
-+    public final HolderLookup.@org.jspecify.annotations.Nullable Provider lookup;
++    public final HolderGetter.@org.jspecify.annotations.Nullable Provider lookup;
  
      private TagValueOutput(final ProblemReporter problemReporter, final DynamicOps<Tag> ops, final CompoundTag output) {
 +        this(problemReporter, ops, output, null);
 +    }
 +
-+    TagValueOutput(final ProblemReporter problemReporter, final DynamicOps<Tag> ops, final CompoundTag output, final HolderLookup.@org.jspecify.annotations.Nullable Provider lookup) {
++    TagValueOutput(final ProblemReporter problemReporter, final DynamicOps<Tag> ops, final CompoundTag output, final HolderGetter.@org.jspecify.annotations.Nullable Provider lookup) {
          this.problemReporter = problemReporter;
          this.ops = ops;
          this.output = output;

@@ -35,6 +35,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
@@ -463,6 +464,17 @@ public interface IForgeBlock {
     }
 
     /**
+     * Sensitive version of getSoundsAsHolder
+     * @param level The level
+     * @param pos The position. Note that the level may not necessarily have {@code state} here!
+     * @param entity The entity that is breaking/stepping on/placing/hitting/falling on this block, or null if no entity is in this context
+     * @return A BlockSoundSet to use
+     */
+    default Optional<Holder<BlockSoundSet>> getSoundsAsHolder(final BlockState state, final LevelReader level, final BlockPos pos, final @Nullable Entity entity) {
+        return state.getSoundsAsHolder(level);
+    }
+
+    /**
      * Sensitive version of getSoundType
      * @param state The state
      * @param level The level
@@ -470,7 +482,9 @@ public interface IForgeBlock {
      * @param entity The entity that is breaking/stepping on/placing/hitting/falling on this block, or null if no entity is in this context
      * @return A BlockSoundSet to use
      */
-    BlockSoundSet getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity);
+    default BlockSoundSet getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+    	return state.getSounds(level);
+    }
 
     /**
      * @param state The state

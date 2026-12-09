@@ -5,7 +5,7 @@
                  BlockState blockState = Block.stateById(data);
                  if (!blockState.isAir()) {
 -                    BlockSoundSet blockSoundSet = blockState.getSounds(this.level);
-+                    BlockSoundSet blockSoundSet = blockState.getSoundType(this.level, pos, null);
++                    BlockSoundSet blockSoundSet = blockState.getSounds(this.level, pos, null);
                      blockSoundSet.breakSound()
                          .ifPresent(
                              breakSound -> this.level

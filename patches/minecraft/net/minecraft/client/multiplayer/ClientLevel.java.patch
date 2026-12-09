@@ -104,7 +104,7 @@
  
      private void playBreakingSound(final BlockPos pos, final BlockState blockState) {
 -        BlockSoundSet blockSoundSet = blockState.getSounds(this);
-+        BlockSoundSet blockSoundSet = blockState.getSoundType(this, pos, this.minecraft.player);
++        BlockSoundSet blockSoundSet = blockState.getSounds(this, pos, this.minecraft.player);
          blockSoundSet.hitSound()
              .ifPresent(
                  hitSound -> this.minecraft

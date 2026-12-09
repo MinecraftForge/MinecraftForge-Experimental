@@ -5,7 +5,7 @@
      @Override
      public boolean canUse() {
 -        return this.mob.isFluidDeepEnoughToSwim(this.fluid) || this.mob.isInLava();
-+        return this.mob.isInFluidDeeperThan(this.mob.getFluidJumpThreshold(), this.fluid) || this.mob.isInLava() || this.mob.isInFluidType((fluidType, height) -> this.mob.canSwimInFluidType(fluidType) && height > this.mob.getFluidJumpThreshold());
++        return this.mob.isFluidDeepEnoughToSwim(this.fluid) || this.mob.isInLava() || this.mob.isInFluidType((fluidType, height) -> this.mob.canSwimInFluidType(fluidType) && height > this.mob.getFluidJumpThreshold());
      }
  
      @Override

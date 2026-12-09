@@ -101,13 +101,12 @@
      }
  
      protected void processPacketsAndTick(final boolean sprinting) {
-@@ -1055,8 +_,9 @@
-             Optional.of(players),
+@@ -1056,7 +_,8 @@
              Optional.of(ServerStatus.Version.current()),
              Optional.ofNullable(this.statusIcon),
--            this.enforceSecureProfile(),
-             Optional.ofNullable(this.statusContactDetails())
-+            this.enforceSecureProfile(),
+             this.enforceSecureProfile(),
+-            Optional.ofNullable(this.statusContactDetails())
++            Optional.ofNullable(this.statusContactDetails()),
 +            Optional.of(new net.minecraftforge.network.ServerStatusPing())
          );
      }

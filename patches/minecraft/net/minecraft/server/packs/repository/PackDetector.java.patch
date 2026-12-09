@@ -4,10 +4,10 @@
      }
  
      public @Nullable T detectPackResources(final Path content) throws IOException, ContentValidationException {
-+        return detectPackResources(content, issues, true);
++        return detectPackResources(content, true);
 +    }
 +    @Nullable
-+    public T detectPackResources(Path content, List<ForbiddenSymlinkInfo> issues, boolean requireMeta) throws IOException {
++    public T detectPackResources(Path content, boolean requireMeta) throws IOException, ContentValidationException {
          Path targetContext = content;
  
          BasicFileAttributes attributes;
@@ -16,7 +16,7 @@
          if (attributes.isDirectory()) {
              this.validator.validateKnownDirectory(targetContext);
 -            return !Files.isRegularFile(targetContext.resolve("pack.mcmeta")) ? null : this.createDirectoryPack(targetContext);
-+                return !Files.isRegularFile(targetContext.resolve("pack.mcmeta")) && requireMeta ? null : this.createDirectoryPack(targetContext);
++            return !Files.isRegularFile(targetContext.resolve("pack.mcmeta")) && requireMeta ? null : this.createDirectoryPack(targetContext);
          } else {
 -            return attributes.isRegularFile() && targetContext.getFileName().toString().endsWith(".zip") ? this.createZipPack(targetContext) : null;
 +            var name = targetContext.getFileName().toString();

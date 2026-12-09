@@ -1,11 +1,11 @@
 --- a/net/minecraft/world/entity/animal/sniffer/Sniffer.java
 +++ b/net/minecraft/world/entity/animal/sniffer/Sniffer.java
-@@ -308,7 +_,7 @@
-                 if (this.tickCount % 10 == 0) {
-                     BlockSoundSet blockSoundSet = stateBelow.getSounds(this.level());
-                     blockSoundSet.hitSound()
--                        .ifPresent(hitSound -> this.level().playLocalSound(this, (Holder<SoundEvent>)hitSound, this.getSoundSource(), 0.5F, 0.5F));
-+                    this.level().playLocalSound(this, stateBelow.getSoundType(this.level(), head.below(), this).getHitSound(), this.getSoundSource(), 0.5F, 0.5F);
+@@ -306,7 +_,7 @@
                  }
-             }
-         }
+ 
+                 if (this.tickCount % 10 == 0) {
+-                    BlockSoundSet blockSoundSet = stateBelow.getSounds(this.level());
++                    BlockSoundSet blockSoundSet = stateBelow.getSounds(this.level(), head.below(), this);
+                     blockSoundSet.hitSound()
+                         .ifPresent(hitSound -> this.level().playLocalSound(this, (Holder<SoundEvent>)hitSound, this.getSoundSource(), 0.5F, 0.5F));
+                 }

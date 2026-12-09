@@ -16,7 +16,6 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
@@ -86,7 +85,7 @@ public class FluidBucketModelTest extends BaseTestMod {
             .pushReaction(PushReaction.POPPED)
             .noLootTable()
             .liquid()
-            .sound(SoundType.EMPTY)
+            .noSound()
             .setId(BLOCKS.key("gas"))
     ));
 

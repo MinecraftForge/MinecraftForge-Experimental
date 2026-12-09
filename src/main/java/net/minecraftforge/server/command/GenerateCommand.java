@@ -9,6 +9,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -20,7 +21,7 @@ import net.minecraftforge.common.WorldWorkerManager;
 class GenerateCommand {
     static ArgumentBuilder<CommandSourceStack, ?> register() {
         return Commands.literal("generate")
-            .requires(Commands.hasPermission(Commands.LEVEL_OWNERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_OWNERS))
             .then(Commands.argument("pos", BlockPosArgument.blockPos())
                 .then(Commands.argument("count", IntegerArgumentType.integer(1))
                     .then(Commands.argument("dim", DimensionArgument.dimension())

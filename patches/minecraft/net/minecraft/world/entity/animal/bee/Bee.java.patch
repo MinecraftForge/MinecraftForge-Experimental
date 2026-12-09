@@ -25,7 +25,7 @@
 +    }
 +
 +    @Deprecated // FORGE: use jumpInFluid instead
-+    protected void jumpInLiquid(TagKey<Fluid> p_204061_) {
++    protected void jumpInLiquid(net.minecraft.tags.TagKey<Fluid> p_204061_) {
 +        this.jumpInLiquidInternal();
 +    }
 +

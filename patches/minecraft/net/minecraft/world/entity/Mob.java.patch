@@ -103,7 +103,7 @@
 +    @Deprecated // FORGE: use jumpInFluid instead
      @Override
      protected void jumpInLiquid(final List<Holder<Fluid>> fluidTypes) {
-+        this.jumpInLiquidInternal(() -> super.jumpInLiquid(type));
++        this.jumpInLiquidInternal(() -> super.jumpInLiquid(fluidTypes));
 +    }
 +
 +    private void jumpInLiquidInternal(Runnable onSuper) {

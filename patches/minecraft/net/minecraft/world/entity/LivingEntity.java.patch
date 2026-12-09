@@ -179,9 +179,9 @@
                  }
  
                  Optional<Float> damageBlocked = blocksAttacks.resolveBlockedDamage(source, damage, angle);
-+                var ev = net.minecraftforge.event.ForgeEventFactory.onShieldBlock(this, source, damageBlocked, blockingWith);
-+                if (ev == null) return 0.0F;
-+                damageBlocked = ev.getBlockedDamage();
++                var ev = net.minecraftforge.event.ForgeEventFactory.onShieldBlock(this, source, damageBlocked.orElse(0.0F), blockingWith);
++                if (ev == null) return Optional.empty();
++                damageBlocked = Optional.of(ev.getBlockedDamage());
 +                if (ev.shieldTakesDamage())
                  blocksAttacks.hurtBlockingItem(this.level(), blockingWith, this, this.getUsedItemHand(), damageBlocked.orElse(0.0F));
                  if (damageBlocked.isPresent() && !source.is(DamageTypeTags.IS_PROJECTILE) && source.getDirectEntity() instanceof LivingEntity livingEntity) {
@@ -320,7 +320,7 @@
 -                BlockSoundSet blockSoundSet = state.getSounds(this.level());
 -                blockSoundSet.fallSound()
 -                    .ifPresent(fallSound -> this.playSound((Holder<SoundEvent>)fallSound, blockSoundSet.volume() * 0.5F, blockSoundSet.pitch() * 0.75F));
-+                BlockSoundSet blockSoundSet = state.getSoundType(level(), pos, this);
++                BlockSoundSet blockSoundSet = state.getSounds(level(), pos, this);
 +                blockSoundSet.fallSound().ifPresent(fallSound -> this.playSound((Holder<SoundEvent>)fallSound, blockSoundSet.volume() * 0.5F, blockSoundSet.pitch() * 0.75F));
              }
          }
@@ -567,7 +567,7 @@
  
              if (this.canRandomlyTeleportTo(x, y, z)) {
 -                this.teleportTo(x, y, z);
-+                var event = net.minecraftforge.event.ForgeEventFactory.onEntityRandomTeleport(this, xx, y, zz);
++                var event = net.minecraftforge.event.ForgeEventFactory.onEntityRandomTeleport(this, x, y, z);
 +                if (event == null) return false;
 +                this.teleportTo(event.getTargetX(), event.getTargetY(), event.getTargetZ());
                  if (showParticles) {
