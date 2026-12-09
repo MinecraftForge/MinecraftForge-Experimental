@@ -31,6 +31,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.references.ItemIds;
 import net.minecraft.world.item.Items;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.material.FluidState;
@@ -500,10 +501,13 @@ public class ForgeMod {
             // register fluids
             event.register(ForgeRegistries.Keys.FLUIDS, helper -> {
                 // set up properties
-                ForgeFlowingFluid.Properties properties = new ForgeFlowingFluid.Properties(MILK_TYPE, MILK, FLOWING_MILK).bucket(() -> Items.MILK_BUCKET);
+                Fluid.Properties fluidProperties = Fluid.Properties.of()
+                    .bucketItem(ItemIds.MILK_BUCKET)
+                    .soundEvent(BUCKET_FILL_MILK.get())
+                    .explosionResistance(100.0F);
+                ForgeFlowingFluid.Properties properties = new ForgeFlowingFluid.Properties(MILK_TYPE);
 
-                helper.register(MILK.getId(), new ForgeFlowingFluid.Source(properties));
-                helper.register(FLOWING_MILK.getId(), new ForgeFlowingFluid.Flowing(properties));
+                helper.register(MILK.getId(), new ForgeFlowingFluid(fluidProperties, properties));
             });
         }
     }
