@@ -385,6 +385,17 @@ public class GameData {
         }
     }
 
+    /**
+     * Forge: resolves the block-state ID map while guaranteeing {@link GameData} is initialised first.
+     * Calling a static member of the outer {@code GameData} class forces {@code GameData.<clinit>}
+     * (which runs {@link #init()} and registers the block registry into {@code RegistryManager.ACTIVE})
+     * to complete before we read it. This keeps {@code Block.<clinit>} working even when bootstrap
+     * loads {@code Block} before the registries would otherwise be created (e.g. the game-test server).
+     */
+    public static IdMapper<BlockState> getBlockStateIDMap() {
+        return BlockCallbacks.getBlockStateIDMap();
+    }
+
     public static class BlockCallbacks implements AddCallback<Block>, ClearCallback<Block>, BakeCallback<Block>, CreateCallback<Block> {
         static final BlockCallbacks INSTANCE = new BlockCallbacks();
 

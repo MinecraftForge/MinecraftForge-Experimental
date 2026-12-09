@@ -18,7 +18,7 @@
      private final Holder.Reference<Block> builtInRegistryHolder = BuiltInRegistries.BLOCK.createIntrusiveHolder(this);
 -    public static final IdMapper<BlockState> BLOCK_STATE_REGISTRY = new IdMapper<>();
 +    @Deprecated //Forge: Do not use, use GameRegistry
-+    public static final IdMapper<BlockState> BLOCK_STATE_REGISTRY = net.minecraftforge.registries.GameData.BlockCallbacks.getBlockStateIDMap();
++    public static final IdMapper<BlockState> BLOCK_STATE_REGISTRY = net.minecraftforge.registries.GameData.getBlockStateIDMap(); // Forge: touch the outer GameData class so its <clinit> (registry creation) runs before we read the slave map
      public static final StreamCodec<RegistryFriendlyByteBuf, BlockState> BLOCK_STATE_REGISTRY_STREAM_CODEC = ByteBufCodecs.idMapper(
              BLOCK_STATE_REGISTRY::byIdOrThrow, BLOCK_STATE_REGISTRY::getIdOrThrow
          )
