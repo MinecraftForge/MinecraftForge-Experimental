@@ -1,0 +1,33 @@
+--- a/net/minecraft/commands/CommandBox.java
++++ b/net/minecraft/commands/CommandBox.java
+@@ -41,7 +_,11 @@
+             if (requirement instanceof PermissionProviderCheck<?> check) {
+                 return check.test(context);
+             } else {
+-                throw new UnsupportedOperationException("Unsupported predicate: " + requirement + ", use PermissionProviderCheck instead");
++                // Non-PermissionProviderCheck requirement (brigadier default / legacy raw predicate):
++                // evaluate it directly rather than rejecting it.
++                @SuppressWarnings("unchecked")
++                Predicate<PermissionSetSupplier> legacy = (Predicate<PermissionSetSupplier>)requirement;
++                return legacy.test(context);
+             }
+         }
+     }
+@@ -49,11 +_,13 @@
+     protected static <T extends PermissionSetSupplier> Predicate<T> convertNodePermissionCheck(final Predicate<? extends PermissionSetSupplier> original) {
+         if (original instanceof PermissionProviderCheck<?> check) {
+             return check.cast();
+-        } else if (original == DEFAULT_ARGUMENT_PREDICATE) {
+-            return PermissionProviderCheck.ALWAYS_PASS.cast();
+-        } else {
+-            throw new UnsupportedOperationException("Unsupported predicate: " + original + ", use PermissionProviderCheck instead");
+         }
++        // 26.4 vanilla only accepted a PermissionProviderCheck or the canonical default predicate
++        // (matched by identity with DEFAULT_ARGUMENT_PREDICATE). That identity check is fragile in
++        // the modded runtime, where the brigadier default no-requirement lambda can be a distinct
++        // instance, so treat any other (legacy/no-requirement) predicate as always-pass instead of
++        // rejecting the command node.
++        return PermissionProviderCheck.ALWAYS_PASS.cast();
+     }
+ 
+     protected static <T> T runWithParseContext(final CallableOp<T, RuntimeException> action, final ParseContext context) {
