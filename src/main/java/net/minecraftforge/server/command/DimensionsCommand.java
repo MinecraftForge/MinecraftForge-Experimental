@@ -29,7 +29,7 @@ class DimensionsCommand {
             .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ALL)) //permission
             .executes(ctx -> {
                 ctx.getSource().sendSuccess(() -> Component.translatable("commands.forge.dimensions.list"), true);
-                final Registry<DimensionType> reg = ctx.getSource().registryAccess().lookupOrThrow(Registries.DIMENSION_TYPE);
+                final Registry<DimensionType> reg = ctx.getSource().getServer().registryAccess().lookupOrThrow(Registries.DIMENSION_TYPE);
 
                 Map<Identifier, List<Identifier>> types = new HashMap<>();
                 for (ServerLevel dim : ctx.getSource().getServer().getAllLevels()) {

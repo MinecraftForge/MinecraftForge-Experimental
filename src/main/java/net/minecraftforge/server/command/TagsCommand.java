@@ -221,7 +221,7 @@ class TagsCommand {
         final CommandContext<CommandSourceStack> ctx,
         final SuggestionsBuilder builder
     ) {
-        ctx.getSource().registryAccess().registries()
+        ctx.getSource().getServer().registryAccess().registries()
                 .map(RegistryAccess.RegistryEntry::key)
                 .map(ResourceKey::identifier)
                 .map(Identifier::toString)
@@ -235,7 +235,7 @@ class TagsCommand {
             if (key == null)
                 return builder.buildFuture();
 
-            var reg = ctx.getSource().registryAccess().lookup(key).orElse(null);
+            var reg = ctx.getSource().getServer().registryAccess().lookup(key).orElse(null);
             if (reg == null)
                 return builder.buildFuture();
 

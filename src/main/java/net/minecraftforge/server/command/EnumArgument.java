@@ -78,9 +78,9 @@ public class EnumArgument<T extends Enum<T>> implements SerializableArgument.Con
         return Stream.of(enumClass.getEnumConstants()).map(Enum::name).collect(Collectors.toList());
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public SerializableArgument.Type<? extends SerializableArgument.ContextFree<T>> type() {
-        return (SerializableArgument.Type<? extends SerializableArgument.ContextFree<T>>) TYPE;
+        return (SerializableArgument.Type<? extends SerializableArgument.ContextFree<T>>) (SerializableArgument.Type) TYPE;
     }
 }
