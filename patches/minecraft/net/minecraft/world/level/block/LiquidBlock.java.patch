@@ -31,7 +31,7 @@
 +    public LiquidBlock(final java.util.function.Supplier<? extends FlowingFluid> fluid, final BlockBehaviour.Properties properties) {
 +        super(properties);
 +        this.fluid = null;
-+        this.stateCache = Lists.newArrayList();
++        this.stateCache = new ArrayList<>();
 +        this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, Integer.valueOf(0)));
 +        this.supplier = fluid;
      }
@@ -85,13 +85,13 @@
 +    private boolean fluidStateCacheInitialized = false;
 +    protected synchronized void initFluidStateCache() {
 +        if (fluidStateCacheInitialized == false) {
-+            this.stateCache.add(getFluid().getSource(false));
++            this.stateCache.add(getFluid().getSource());
 +
 +            for (int i = 1; i < 8; ++i) {
-+                this.stateCache.add(getFluid().getFlowing(8 - i, false));
++                this.stateCache.add(getFluid().getFlowing(8 - i));
 +            }
 +
-+            this.stateCache.add(getFluid().getFlowing(8, true));
++            this.stateCache.add(getFluid().getFlowing(8));
 +            fluidStateCacheInitialized = true;
 +        }
      }

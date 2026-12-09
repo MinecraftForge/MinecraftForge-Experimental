@@ -85,7 +85,7 @@
                          return false;
                      }
 -                } else if (block instanceof LiquidBlockContainer container && this.content == Fluids.WATER) {
-+                } else if (block instanceof LiquidBlockContainer container && this.content == Fluids.WATER && container.canPlaceLiquid(user, level, pos, blockState, content)) {
++                } else if (block instanceof LiquidBlockContainer container && this.content == Fluids.WATER && container.canPlaceLiquid(user, level, pos, blockState, this.content.defaultFluidState())) {
                      container.placeLiquid(level, pos, blockState, flowingFluid.getSource());
                      this.playEmptySound(user, level, pos);
                      return true;
@@ -127,7 +127,7 @@
 +    }
 +
 +    protected boolean canBlockContainFluid(Level worldIn, BlockPos posIn, BlockState blockstate) {
-+        return blockstate.getBlock() instanceof LiquidBlockContainer liquid && liquid.canPlaceLiquid(null, worldIn, posIn, blockstate, this.content);
++        return blockstate.getBlock() instanceof LiquidBlockContainer liquid && liquid.canPlaceLiquid(null, worldIn, posIn, blockstate, this.content.defaultFluidState());
      }
  
      public Fluid getContent() {
