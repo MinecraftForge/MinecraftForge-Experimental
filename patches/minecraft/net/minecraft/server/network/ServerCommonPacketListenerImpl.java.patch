@@ -1,13 +1,13 @@
 --- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-@@ -100,6 +_,7 @@
+@@ -104,6 +_,7 @@
  
      @Override
-     public void handlePong(final ServerboundPongPacket serverboundPongPacket) {
+     public void handleCustomPayload(final ServerboundCustomPayloadPacket packet) {
 +        net.minecraftforge.common.ForgeHooks.onCustomPayload(packet.payload(), this.connection);
-     }
- 
-     @Override
+         PacketUtils.ensureRunningOnSameThread(packet, this, this.server.packetProcessor());
+         switch (packet.payload()) {
+             case BrandPayload(String brand):
 @@ -231,5 +_,9 @@
  
      protected CommonListenerCookie createCookie(final ClientInformation clientInformation) {

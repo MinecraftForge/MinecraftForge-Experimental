@@ -25,7 +25,7 @@
 +
 +    @Nullable
 +    public GameProfile getAuthenticatedProfile() {
-+        return this.authenticatedProfile;
++        return this.resolvedUserProfile;
      }
  
      private enum State {
