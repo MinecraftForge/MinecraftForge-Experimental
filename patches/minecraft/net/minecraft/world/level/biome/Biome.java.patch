@@ -1,18 +1,16 @@
 --- a/net/minecraft/world/level/biome/Biome.java
 +++ b/net/minecraft/world/level/biome/Biome.java
-@@ -81,11 +_,12 @@
+@@ -81,11 +_,11 @@
      @Deprecated(forRemoval = true)
      public static final Noise BIOME_INFO_NOISE = new SimplexNoise(new WorldgenRandom(new LegacyRandomSource(2345L)), true);
      private static final int TEMPERATURE_CACHE_SIZE = 1024;
 -    private final Biome.ClimateSettings climateSettings;
 -    private final BiomeGenerationSettings generationSettings;
--    private static final InclusiveRange<Integer> ALLOWED_FEATURE_DOMAIN_XZ = new InclusiveRange<>(-16, 31);
--    private final EnvironmentAttributeMap attributes;
--    private final BiomeSpecialEffects specialEffects;
-+    // FORGE: Valid XZ domain for feature placement within a chunk
-+    private static final InclusiveRange<Integer> ALLOWED_FEATURE_DOMAIN_XZ = new InclusiveRange<>(0, 15);
 +    private Biome.ClimateSettings climateSettings;
 +    private BiomeGenerationSettings generationSettings;
+     private static final InclusiveRange<Integer> ALLOWED_FEATURE_DOMAIN_XZ = new InclusiveRange<>(-16, 31);
+-    private final EnvironmentAttributeMap attributes;
+-    private final BiomeSpecialEffects specialEffects;
 +    private EnvironmentAttributeMap attributes;
 +    private BiomeSpecialEffects specialEffects;
      private final ThreadLocal<Long2FloatLinkedOpenHashMap> temperatureCache = ThreadLocal.withInitial(() -> {
