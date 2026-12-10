@@ -17,7 +17,7 @@
      private static void forAllKeyMappings(final InputConstants.Key key, final Consumer<KeyMapping> operation) {
          if (!key.equals(InputConstants.UNKNOWN)) {
 -            List<KeyMapping> keyMappings = MAP.get(key);
-+        List<KeyMapping> keyMappings = MAP.getAll(key);
++            List<KeyMapping> keyMappings = MAP.getAll(key);
              if (keyMappings != null && !keyMappings.isEmpty()) {
                  for (KeyMapping keyMapping : keyMappings) {
                      operation.accept(keyMapping);

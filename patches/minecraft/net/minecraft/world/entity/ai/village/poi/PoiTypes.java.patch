@@ -1,5 +1,14 @@
 --- a/net/minecraft/world/entity/ai/village/poi/PoiTypes.java
 +++ b/net/minecraft/world/entity/ai/village/poi/PoiTypes.java
+@@ -19,7 +_,7 @@
+ import net.minecraft.world.level.block.state.properties.BedPart;
+ 
+ public class PoiTypes {
+-    private static final Map<BlockState, Holder<PoiType>> TYPE_BY_STATE = new HashMap<>();
++    private static final Map<BlockState, Holder<PoiType>> TYPE_BY_STATE = net.minecraftforge.registries.GameData.PoiTypeCallbacks.getStateToPoi();
+     private static final Set<BlockState> BEDS = Blocks.BED
+         .asList()
+         .stream()
 @@ -64,7 +_,6 @@
      private static Holder<PoiType> register(final ResourceKey<PoiType> key, final Set<BlockState> matchingStates, final int maxTickets, final int validRange) {
          PoiType poiType = new PoiType(matchingStates, maxTickets, validRange);

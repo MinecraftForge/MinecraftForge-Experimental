@@ -1,14 +1,14 @@
 --- a/net/minecraft/world/inventory/Slot.java
 +++ b/net/minecraft/world/inventory/Slot.java
-@@ -86,7 +_,7 @@
+@@ -82,7 +_,7 @@
+     }
+ 
+     public @Nullable Identifier getNoItemIcon() {
+-        return null;
++        return background;
      }
  
      public @Nullable Component getNarrationName() {
--        return null;
-+        return background == null ? null : Component.literal(background.toString());
-     }
- 
-     public ItemStack remove(final int amount) {
 @@ -178,6 +_,37 @@
  
      public boolean isFake() {

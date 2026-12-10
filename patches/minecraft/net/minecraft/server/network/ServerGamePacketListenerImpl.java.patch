@@ -25,11 +25,3 @@
                      PlayerChatMessage filteredMessage = signedMessage.withUnsignedContent(decorated).filter(filtered.mask());
                      this.broadcastChatMessage(filteredMessage);
                  });
-@@ -2271,6 +_,7 @@
-     public void handleCustomPayload(final ServerboundCustomPayloadPacket packet) {
-         PacketUtils.ensureRunningOnSameThread(packet, this, this.server.packetProcessor());
-         super.handleCustomPayload(packet);
-+        net.minecraftforge.common.ForgeHooks.onCustomPayload(packet.payload(), this.connection);
-     }
- 
-     @Override

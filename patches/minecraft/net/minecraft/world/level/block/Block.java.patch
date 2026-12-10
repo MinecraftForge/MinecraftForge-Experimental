@@ -1,13 +1,5 @@
 --- a/net/minecraft/world/level/block/Block.java
 +++ b/net/minecraft/world/level/block/Block.java
-@@ -60,6 +_,7 @@
- import net.minecraft.world.level.LevelReader;
- import net.minecraft.world.level.biome.Biome;
- import net.minecraft.world.level.block.entity.BlockEntity;
-+import net.minecraft.world.level.block.sounds.BlockSoundSet;
- import net.minecraft.world.level.block.state.BlockBehaviour;
- import net.minecraft.world.level.block.state.BlockState;
- import net.minecraft.world.level.block.state.StateDefinition;
 @@ -78,10 +_,11 @@
  import org.jspecify.annotations.Nullable;
  import org.slf4j.Logger;
@@ -169,7 +161,7 @@
 +        } else if (net.minecraftforge.common.PlantType.CROP.equals(type)) {
 +             return state.is(BlockTags.GROWS_CROPS);
 +        } else if (net.minecraftforge.common.PlantType.CAVE.equals(type)) {
-+             return state.isFaceSturdy(world, pos, Direction.UP) && state.canOcclude();
++            return state.isFaceSturdy(world, pos, Direction.UP, SupportType.CENTER);
 +        } else if (net.minecraftforge.common.PlantType.PLAINS.equals(type)) {
 +            return state.is(BlockTags.DIRT) || this == Blocks.FARMLAND;
 +        } else if (net.minecraftforge.common.PlantType.MOIST.equals(type)) {

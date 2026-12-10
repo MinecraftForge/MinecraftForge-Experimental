@@ -17,11 +17,12 @@
          int contentX = (int)(graphics.guiWidth() * 0.5);
          int logoY = (int)(graphics.guiHeight() * 0.5);
          double logoHeight = Math.min(graphics.guiWidth() * 0.75, graphics.guiHeight()) * 0.25;
-@@ -160,10 +_,12 @@
+@@ -159,11 +_,13 @@
+                 graphics, width / 2 - logoWidthHalf, barY - 5, width / 2 + logoWidthHalf, barY + 5, 1.0F - Math.clamp(fadeOutAnim, 0.0F, 1.0F)
              );
          }
-     }
 +        }
+     }
  
      @Override
      public void tick() {

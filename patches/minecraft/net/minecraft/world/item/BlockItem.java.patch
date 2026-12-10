@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/item/BlockItem.java
 +++ b/net/minecraft/world/item/BlockItem.java
-@@ -94,20 +_,25 @@
+@@ -94,7 +_,7 @@
          }
  
          BlockSoundSet blockSoundSet = placedState.getSounds(level);
@@ -9,9 +9,7 @@
          if (placeSound != null) {
              level.playSound(player, pos, placeSound, SoundSource.BLOCKS, (blockSoundSet.volume() + 1.0F) / 2.0F, blockSoundSet.pitch() * 0.8F);
          }
--
-         level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, placedState));
-         itemStack.consume(1, player);
+@@ -104,10 +_,16 @@
          return InteractionResult.SUCCESS;
      }
  

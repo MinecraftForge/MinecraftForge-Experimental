@@ -23,20 +23,15 @@
          }
  
 -        if (type.create(level, EntitySpawnReason.DISPENSER) instanceof AbstractBoat boat) {
--            boat.setInitialPos(spawnX, spawnY + yOffset, spawnZ);
--            EntityType.<AbstractBoat>createDefaultStackConfig(level, dispensed, null).apply(boat);
+             boat.setInitialPos(spawnX, spawnY + yOffset, spawnZ);
+             EntityType.<AbstractBoat>createDefaultStackConfig(level, dispensed, null).apply(boat);
 -            boat.setYRot(direction.toYRot());
--            level.addFreshEntity(boat);
--            dispensed.shrink(1);
--            return DispenseBehavior.DispenseResult.success(dispensed);
+             level.addFreshEntity(boat);
+             dispensed.shrink(1);
+             return DispenseBehavior.DispenseResult.success(dispensed);
 -        } else {
 -            return DispenseBehavior.DispenseResult.failure();
 -        }
-+        boat.setInitialPos(spawnX, spawnY + yOffset, spawnZ);
-+        EntityType.<AbstractBoat>createDefaultStackConfig(level, dispensed, null).apply(boat);
-+        level.addFreshEntity(boat);
-+        dispensed.shrink(1);
-+        return DispenseBehavior.DispenseResult.success(dispensed);
      }
  
      @Override

@@ -5,7 +5,7 @@
          }
  
 -        if (hitResult.getType() != HitResult.Type.MISS && this.isAlive()) {
-+            if (hitResult.getType() != HitResult.Type.MISS && this.isAlive() && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, hitResult)) {
++        if (hitResult.getType() != HitResult.Type.MISS && this.isAlive() && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, hitResult)) {
              this.hitTargetOrDeflectSelf(hitResult);
          }
  

@@ -32,6 +32,48 @@
          slotWidget.overrideItemToRender(null, null);
      }
  
+@@ -341,7 +_,8 @@
+     @Override
+     public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
+         boolean mouseClickedResult = super.mouseClicked(event, doubleClick);
+-        boolean cloning = this.minecraft.options.keyPickItem.matchesMouse(event) && this.minecraft.player.hasInfiniteMaterials();
++        var mouseKey = com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(event.button());
++        boolean cloning = this.minecraft.options.keyPickItem.isActiveAndMatches(mouseKey) && this.minecraft.player.hasInfiniteMaterials();
+         SlotWidget slotWidget = this.getHoveredSlot();
+         this.doubleclick = this.lastClickSlotWidget == slotWidget && doubleClick;
+         this.lastClickSlotWidget = slotWidget;
+@@ -355,7 +_,7 @@
+         }
+ 
+         int slotId;
+-        if (this.hasClickedOutside(event.x(), event.y())) {
++        if (this.hasClickedOutside(event.x(), event.y()) && slotWidget == null) {  // Forge, prevent dropping of items through slots outside of GUI boundaries
+             slotId = -999;
+         } else {
+             if (slotWidget == null) {
+@@ -452,9 +_,10 @@
+ 
+     @Override
+     public boolean mouseReleased(final MouseButtonEvent event) {
++    	super.mouseReleased(event); //Forge, Call parent to release buttons
+         SlotWidget slotWidget = this.getHoveredSlot();
+         int slotId;
+-        if (this.hasClickedOutside(event.x(), event.y())) {
++        if (this.hasClickedOutside(event.x(), event.y()) && slotWidget == null) { // Forge, prevent dropping of items through slots outside of GUI boundaries
+             slotId = -999;
+         } else if (slotWidget != null) {
+             slotId = slotWidget.slot().index;
+@@ -483,8 +_,9 @@
+         if (this.isQuickCrafting() && !this.quickCraftSlots.isEmpty()) {
+             this.quickCraftToSlots();
+         } else if (!this.menu.getCarried().isEmpty()) {
++            var mouseKey = com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(event.button());
+             this.releaseCarriedItem(
+-                slotWidget, slotId, getContainerClickButton(event), this.minecraft.options.keyPickItem.matchesMouse(event), event.hasShiftDown()
++                slotWidget, slotId, getContainerClickButton(event), this.minecraft.options.keyPickItem.isActiveAndMatches(mouseKey), event.hasShiftDown()
+             );
+         }
+ 
 @@ -503,7 +_,7 @@
                          Slot target = targetWidget.slot();
                          if (target.mayPickup(this.minecraft.player)

@@ -1,0 +1,20 @@
+--- a/net/minecraft/client/gui/screens/inventory/EnchantmentScreen.java
++++ b/net/minecraft/client/gui/screens/inventory/EnchantmentScreen.java
+@@ -155,6 +_,8 @@
+                     this.menu.getGoldCount() >= i + 1 && this.minecraft.player.experienceLevel >= this.menu.costs[i]
+                         || this.minecraft.player.hasInfiniteMaterials()
+                 );
++            if (this.enchantmentOptions[i].active && this.menu.costs[i] == -1)
++                this.enchantmentOptions[i].active = false; // Forge: render buttons as disabled when enchantable but enchantability not met on lower levels{
+         }
+     }
+ 
+@@ -166,6 +_,8 @@
+             .registryAccess()
+             .lookupOrThrow(Registries.ENCHANTMENT)
+             .get(this.menu.enchantClue[index]);
++        if (enchant.isEmpty())
++        	return Component.translatable("forge.container.enchant.limitedEnchantability").withStyle(ChatFormatting.RED);
+         return !enchant.isEmpty() && cost > 0 && enchantLevel >= 0
+             ? Component.translatable("container.enchant.clue", Enchantment.getFullname(enchant.get(), enchantLevel)).withStyle(ChatFormatting.WHITE)
+             : null;

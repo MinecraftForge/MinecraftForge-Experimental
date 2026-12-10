@@ -121,7 +121,7 @@ public class GameData {
         makeRegistry(Keys.PAINTING_VARIANTS, "kebab").create();
         makeRegistry(Keys.RECIPE_TYPES).disableSaving().disableSync().create();
         makeRegistry(Keys.RECIPE_SERIALIZERS).disableSaving().create();
-        makeRegistry(Keys.ATTRIBUTES).onValidate(AttributeCallbacks.INSTANCE).disableSaving().disableSync().create();
+        makeRegistry(Keys.ATTRIBUTES).onValidate(AttributeCallbacks.INSTANCE).disableSaving().create();
         makeRegistry(Keys.STAT_TYPES).create();
         makeRegistry(Keys.COMMAND_ARGUMENT_TYPES).disableSaving().create();
         makeRegistry(Registries.DATA_COMPONENT_TYPE).disableSaving().create();

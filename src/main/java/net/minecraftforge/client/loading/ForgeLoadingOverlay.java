@@ -50,7 +50,7 @@ public class ForgeLoadingOverlay extends LoadingOverlay {
         this.displayWindow = displayWindow;
         var handle = mc.getTextureManager().getTexture(MOJANG_STUDIOS_LOGO_LOCATION);
         var gpuTexture = ((TextureResources) handle).texture();
-        displayWindow.addMojangTexture(((IForgeGpuTexture) gpuTexture).forge_glId());
+        displayWindow.addMojangTexture(((IForgeGpuTexture) gpuTexture).glId());
         this.progress = StartupMessageManager.prependProgressBar("Minecraft Progress", 100);
         this.earlyBuffer = ForgeRenderTypes.getLoadingOverlay(displayWindow);
     }

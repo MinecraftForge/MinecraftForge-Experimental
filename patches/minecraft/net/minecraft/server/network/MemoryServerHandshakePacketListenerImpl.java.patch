@@ -1,19 +1,10 @@
 --- a/net/minecraft/server/network/MemoryServerHandshakePacketListenerImpl.java
 +++ b/net/minecraft/server/network/MemoryServerHandshakePacketListenerImpl.java
-@@ -2,6 +_,7 @@
- 
- import net.minecraft.network.Connection;
- import net.minecraft.network.DisconnectionDetails;
-+import net.minecraft.network.ServerConnectionDetails;
- import net.minecraft.network.protocol.handshake.ClientIntent;
- import net.minecraft.network.protocol.handshake.ClientIntentionPacket;
- import net.minecraft.network.protocol.handshake.ServerHandshakePacketListener;
-@@ -19,6 +_,8 @@
+@@ -19,6 +_,7 @@
  
      @Override
      public void handleIntention(final ClientIntentionPacket packet) {
-+        ServerConnectionDetails details = ServerConnectionDetails.fromIntentPacket(packet);
-+        if (!net.minecraftforge.server.ServerLifecycleHooks.handleServerLogin(packet, details, this.connection)) return;
++        if (!net.minecraftforge.server.ServerLifecycleHooks.handleServerLogin(packet, this.connection)) return;
          if (packet.intention() != ClientIntent.LOGIN) {
              throw new UnsupportedOperationException("Invalid intention " + packet.intention());
          }

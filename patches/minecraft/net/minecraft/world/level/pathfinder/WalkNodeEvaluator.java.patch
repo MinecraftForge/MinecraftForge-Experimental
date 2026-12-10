@@ -17,12 +17,22 @@
                          if (pathType == PathType.DAMAGING) {
                              return PathType.DAMAGING_IN_NEIGHBOR;
                          }
+@@ -516,6 +_,9 @@
+         BlockState blockState = level.getBlockState(pos);
+         Block block = blockState.getBlock();
+ 
++        var type = blockState.getBlockPathType(level, pos, null);
++        if (type != null) return type;
++
+         for (PathType pathType : PathType.values()) {
+             if (pathType.isForState(blockState)) {
+                 return pathType;
 @@ -523,6 +_,8 @@
          }
  
          FluidState fluidState = blockState.getFluidState();
-+            var nonLoggableFluidPathType = fluidState.getBlockPathType(level, pos, null, false);
-+            if (nonLoggableFluidPathType != null) return nonLoggableFluidPathType;
++        var nonLoggableFluidPathType = fluidState.getBlockPathType(level, pos, null, false);
++        if (nonLoggableFluidPathType != null) return nonLoggableFluidPathType;
          if (fluidState.is(FluidTags.LAVA)) {
              return PathType.LAVA;
          }
@@ -30,8 +40,8 @@
              if (blockState.getValue(DoorBlock.OPEN)) {
                  return PathType.DOOR_OPEN;
              } else {
-+                    var loggableFluidPathType = fluidState.getBlockPathType(level, pos, null, true);
-+                    if (loggableFluidPathType != null) return loggableFluidPathType;
++                var loggableFluidPathType = fluidState.getBlockPathType(level, pos, null, true);
++                if (loggableFluidPathType != null) return loggableFluidPathType;
                  return door.type().canOpenByHand() ? PathType.DOOR_WOOD_CLOSED : PathType.DOOR_IRON_CLOSED;
              }
          } else if (!blockState.is(BlockTags.FENCES)

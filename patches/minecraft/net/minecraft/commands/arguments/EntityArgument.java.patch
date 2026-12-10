@@ -5,7 +5,7 @@
          StringReader reader = new StringReader(builder.getInput());
          reader.setCursor(builder.getStart());
 -        EntitySelectorParser parser = new EntitySelectorParser(reader, source.allowsSelectors());
-+            EntitySelectorParser parser = new EntitySelectorParser(reader, net.minecraftforge.common.ForgeHooks.canUseEntitySelectors(source));
++        EntitySelectorParser parser = new EntitySelectorParser(reader, net.minecraftforge.common.ForgeHooks.canUseEntitySelectors(source));
  
          try {
              parser.parse();

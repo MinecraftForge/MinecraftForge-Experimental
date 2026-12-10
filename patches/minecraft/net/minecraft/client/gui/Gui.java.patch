@@ -44,28 +44,30 @@
          if (newScreen == null) {
              if (this.clientLevelTeardownInProgress) {
                  throw new IllegalStateException("Trying to return to in-game GUI during disconnection");
-@@ -287,6 +_,24 @@
+@@ -287,6 +_,26 @@
              this.minecraft.gameMode.stopDestroyBlock();
          }
  
 +        clearLayers();
-+        Screen old = this.screen;
 +        if (screen != null) {
-+           var event = net.minecraftforge.client.event.ForgeEventFactoryClient.onScreenOpening(old, screen);
++           var event = net.minecraftforge.client.event.ForgeEventFactoryClient.onScreenOpening(oldScreen, screen);
 +           if (event == null) return;
 +           screen = event;
 +        }
 +
-+        if (screen != old) {
-+            if (old != null) {
-+                net.minecraftforge.client.event.ForgeEventFactoryClient.onScreenClose(old);
-+                this.screen.clearFocus();
++        if (screen != oldScreen) {
++            if (hadScreenOpen) {
++                net.minecraftforge.client.event.ForgeEventFactoryClient.onScreenClose(oldScreen);
++                if (oldScreen.isInputCaptured()) {
++                	oldScreen.clearFocus();
++                }
 +                this.minecraft.textInputManager().stopTextInput();
-+                old.removed();
++                oldScreen.removed();
 +            } else {
-+                this.minecraft.setLastInputType(InputType.NONE);
++                this.minecraft.setLastInputType(InputType.MOUSE);
 +            }
 +        }
++
          this.screen = newScreen;
          if (newScreen != null) {
              newScreen.added();

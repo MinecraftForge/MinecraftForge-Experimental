@@ -1,14 +1,5 @@
 --- a/net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl.java
 +++ b/net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl.java
-@@ -97,7 +_,7 @@
-     private ServerLinks serverLinks;
-     protected final Map<UUID, PlayerInfo> seenPlayers;
-     protected boolean seenInsecureChatWarning;
--    public SuggestionBox commandSuggestions;
-+    public SuggestionBox commandSuggestions; // FORGE: public for ClientCommandHandler access
- 
-     protected ClientCommonPacketListenerImpl(final Minecraft minecraft, final Connection connection, final CommonListenerCookie cookie) {
-         this.minecraft = minecraft;
 @@ -167,6 +_,7 @@
  
      @Override

@@ -4,7 +4,7 @@
      @Override
      public void handleIntention(final ClientIntentionPacket packet) {
          ServerConnectionDetails details = ServerConnectionDetails.fromIntentPacket(packet);
-+        if (!net.minecraftforge.server.ServerLifecycleHooks.handleServerLogin(packet, details, this.connection)) return;
++        if (!net.minecraftforge.server.ServerLifecycleHooks.handleServerLogin(packet, this.connection)) return;
          if (!this.server.acceptsConnection(this.connection, details)) {
              this.connection.disconnect(CONNECTION_REJECTED_REASON);
          } else {
@@ -13,7 +13,7 @@
                      this.connection.setupOutboundProtocol(StatusProtocols.CLIENTBOUND);
                      if (this.server.repliesToStatus() && status != null) {
 -                        this.connection.setupInboundProtocol(StatusProtocols.SERVERBOUND, new ServerStatusPacketListenerImpl(status, this.connection));
-+                    this.connection.setupInboundProtocol(StatusProtocols.SERVERBOUND, new ServerStatusPacketListenerImpl(status, this.connection, this.server.getStatusJson()));
++                        this.connection.setupInboundProtocol(StatusProtocols.SERVERBOUND, new ServerStatusPacketListenerImpl(status, this.connection, this.server.getStatusJson()));
                      } else {
                          this.connection.disconnect(IGNORE_STATUS_REASON);
                      }

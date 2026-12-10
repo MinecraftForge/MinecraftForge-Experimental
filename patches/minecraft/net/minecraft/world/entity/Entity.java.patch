@@ -108,7 +108,7 @@
  
      public boolean canSpawnSprintParticle() {
 -        return this.isSprinting() && !this.isInLiquid() && !this.isSpectator() && !this.isCrouching() && this.isAlive();
-+        return this.isSprinting() && !this.isInLiquid() && !this.isSpectator() && !this.isCrouching() && !this.isInLava() && this.isAlive() && !this.isInFluidType();
++        return this.isSprinting() && !this.isInLiquid() && !this.isSpectator() && !this.isCrouching() && this.isAlive() && !this.isInFluidType();
      }
  
      protected void spawnSprintParticle() {
@@ -152,8 +152,8 @@
          if (!itemStack.isEmpty() && !itemStack.isBroken()) {
              ItemEntity entity = new ItemEntity(level, this.getX() + offset.x, this.getY() + offset.y, this.getZ() + offset.z, itemStack);
              entity.setDefaultPickUpDelay();
-+	        if (captureDrops() != null) captureDrops().add(entity);
-+	        else
++            if (captureDrops() != null) captureDrops().add(entity);
++            else
              level.addFreshEntity(entity);
              return entity;
          } else {

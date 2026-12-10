@@ -150,7 +150,8 @@ public class ServerLifecycleHooks {
         ServerStoppingEvent.BUS.post(new ServerStoppingEvent(server));
     }
 
-    public static boolean handleServerLogin(final ClientIntentionPacket packet, final ServerConnectionDetails details, final Connection connection) {
+    public static boolean handleServerLogin(final ClientIntentionPacket packet, final Connection connection) {
+        var details = ServerConnectionDetails.fromIntentPacket(packet);
         var ctx = NetworkContext.get(connection);
         ctx.processIntention(details);
 

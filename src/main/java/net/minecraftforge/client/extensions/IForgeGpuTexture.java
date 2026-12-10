@@ -14,7 +14,7 @@ public interface IForgeGpuTexture {
      * Returns the raw OpenGL texture ID for this texture, if available.
      * Only meaningful for GL-backed textures (e.g. {@code GlTexture}).
      */
-    default int forge_glId() {
+    default int glId() {
         throw new UnsupportedOperationException("Not a GL-backed texture");
     }
 }
