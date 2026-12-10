@@ -1,8 +1,0 @@
---- a/net/minecraft/world/level/block/RedStoneOreBlock.java
-+++ b/net/minecraft/world/level/block/RedStoneOreBlock.java
-@@ -110,4 +_,5 @@
-     protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
-         builder.add(LIT);
-     }
-+
- }

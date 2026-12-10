@@ -28,57 +28,8 @@
              if (!this.isHidden) {
                  this.extractCameraOverlays(graphics);
                  this.extractCrosshair(graphics);
-@@ -257,7 +_,7 @@
-         }
-     }
- 
--    private void extractBossOverlay(final GuiGraphicsExtractor graphics) {
-+    public void extractBossOverlay(final GuiGraphicsExtractor graphics) {
-         this.bossOverlay.extractRenderState(graphics);
-     }
- 
-@@ -281,7 +_,7 @@
-         }
-     }
- 
--    private void extractCameraOverlays(final GuiGraphicsExtractor graphics) {
-+    public void extractCameraOverlays(final GuiGraphicsExtractor graphics) {
-         if (this.minecraft.options.vignette().get()) {
-             this.extractVignette(graphics, this.minecraft.getCameraEntity());
-         }
-@@ -319,7 +_,7 @@
-         }
-     }
- 
--    private void extractSleepOverlay(final GuiGraphicsExtractor graphics) {
-+    public void extractSleepOverlay(final GuiGraphicsExtractor graphics) {
-         if (this.minecraft.player.getSleepTimer() > 0) {
-             Profiler.get().push("sleep");
-             graphics.nextStratum();
-@@ -335,7 +_,7 @@
-         }
-     }
- 
--    private void extractOverlayMessage(final GuiGraphicsExtractor graphics) {
-+    public void extractOverlayMessage(final GuiGraphicsExtractor graphics) {
-         Font font = this.getFont();
-         if (this.overlayMessageString != null && this.overlayMessageTime > 0) {
-             Profiler.get().push("overlayMessage");
-@@ -365,7 +_,7 @@
-         }
-     }
- 
--    private void extractTitle(final GuiGraphicsExtractor graphics) {
-+    public void extractTitle(final GuiGraphicsExtractor graphics) {
-         if (this.title != null && this.titleTime > 0) {
-             Font font = this.getFont();
-             Profiler.get().push("titleAndSubtitle");
-@@ -406,14 +_,17 @@
-         }
-     }
- 
--    private void extractChat(final GuiGraphicsExtractor graphics) {
-+    public void extractChat(final GuiGraphicsExtractor graphics) {
+@@ -409,7 +_,10 @@
+     public void extractChat(final GuiGraphicsExtractor graphics) {
          if (this.minecraft.player != null && !this.chat.isChatFocused()) {
              graphics.nextStratum();
 -            this.chat.extractRenderState(graphics, this.getFont(), this.tickCount, ChatComponent.DisplayMode.BACKGROUND, false);
@@ -89,29 +40,6 @@
          }
      }
  
--    private void extractScoreboardSidebar(final GuiGraphicsExtractor graphics) {
-+    public void extractScoreboardSidebar(final GuiGraphicsExtractor graphics) {
-         Scoreboard scoreboard = this.minecraft.level.getScoreboard();
-         Objective teamObjective = null;
-         PlayerTeam playerTeam = scoreboard.getPlayersTeam(this.minecraft.player.getScoreboardName());
-@@ -431,7 +_,7 @@
-         }
-     }
- 
--    private void extractCrosshair(final GuiGraphicsExtractor graphics) {
-+    public void extractCrosshair(final GuiGraphicsExtractor graphics) {
-         Options options = this.minecraft.options;
-         if (options.getCameraType().isFirstPerson()) {
-             if (this.minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR || this.canRenderCrosshairForSpectator(this.minecraft.hitResult)) {
-@@ -483,7 +_,7 @@
-         }
-     }
- 
--    private void extractEffects(final GuiGraphicsExtractor graphics) {
-+    public void extractEffects(final GuiGraphicsExtractor graphics) {
-         Collection<MobEffectInstance> activeEffects = this.minecraft.player.getActiveEffects();
-         if (!activeEffects.isEmpty() && (this.minecraft.gui.screen() == null || !this.minecraft.gui.screen().showsActiveEffects())) {
-             int beneficialCount = 0;
 @@ -491,6 +_,8 @@
  
              for (MobEffectInstance instance : Ordering.natural().reverse().sortedCopy(activeEffects)) {
@@ -129,15 +57,6 @@
                      graphics.blitSprite(GuiPipeline.TEXTURED, getMobEffectSprite(effect), x + 3, y + 3, 18, 18, ARGB.white(alpha));
                  }
              }
-@@ -556,7 +_,7 @@
-         }
-     }
- 
--    private void extractItemHotbar(final GuiGraphicsExtractor graphics) {
-+    public void extractItemHotbar(final GuiGraphicsExtractor graphics) {
-         Player player = this.getCameraPlayer();
-         if (player != null) {
-             ItemStack offhand = player.getOffhandItem();
 @@ -618,15 +_,37 @@
      }
  
@@ -178,7 +97,7 @@
              if (!this.minecraft.gameMode.canHurtPlayer()) {
                  y += 14;
              }
-@@ -637,12 +_,12 @@
+@@ -637,7 +_,7 @@
              }
  
              if (alpha > 0) {
@@ -187,12 +106,6 @@
              }
          }
      }
- 
--    private void extractDemoOverlay(final GuiGraphicsExtractor graphics) {
-+    public void extractDemoOverlay(final GuiGraphicsExtractor graphics) {
-         if (this.minecraft.isDemo()) {
-             Profiler.get().push("demo");
-             graphics.nextStratum();
 @@ -1173,7 +_,9 @@
                  this.toolHighlightTimer = 0;
              } else if (this.lastToolHighlight.isEmpty()
